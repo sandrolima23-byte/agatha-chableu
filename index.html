@@ -128,7 +128,18 @@ if(inside==='Loja'){say('Lojista: Olá! Hoje só temos curiosidades, mas novas m
 say('Você olha ao redor.');return}
 if(zone==='cidade'){
 if(dist(137,158,48)){enter('Casa da família');return}
-if(dist(530,365,42)){if(!flags.mayor){flags.mayor=true;say('Prefeito: Há uma cesta para Dona Lila e uma luz misteriosa na floresta. Poderiam ajudar?');if(chapter===1&&task===1)complete()}else say('Prefeito: A cidade conta com vocês!');return}
+if(dist(530,365,42)){
+// A conversa com o Prefeito deve completar a etapa mesmo que a flag
+// de conversa já tenha sido gravada por uma tentativa anterior.
+if(chapter===1&&task===1){
+flags.mayor=true;
+complete();
+say('Prefeito: Há uma cesta para Dona Lila e uma luz misteriosa na floresta. Poderiam ajudar?');
+}else if(!flags.mayor){
+flags.mayor=true;
+say('Prefeito: Há uma cesta para Dona Lila e uma luz misteriosa na floresta. Poderiam ajudar?');
+}else say('Prefeito: A cidade conta com vocês!');
+return}
 if(dist(460,360,40)){if(!flags.cartographer){flags.cartographer=true;say('Cartógrafa: Um mapa incompleto! A Casa Antiga guarda a outra metade.');if(chapter===2&&task===0)complete()}else say('Cartógrafa: Encontre o mapa na Casa Antiga.');return}
 if(dist(625,425,42)){if(!flags.delivery){flags.delivery=true;say('Dona Lila: Muito obrigada pela cesta! Vocês são uma dupla e tanto.');if(chapter===1&&task===2)complete()}else say('Dona Lila: Que gentileza!');return}
 if(dist(747,158,48)){enter('Casa Antiga');return}
