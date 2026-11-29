@@ -1,12 +1,13 @@
-ÁGATHA & CHABLEU — AVENTURA V3
+AGATHA & CHABLEU — AVENTURA (REPARO V4)
 
-Esta é uma versão RPG web para iPhone com pixel art desenhada no canvas, sprites animados (movimento alternando quadros), mapas maiores, cidade e floresta, casas/interiores, companheiro que segue o jogador, capítulos e missões, inventário e salvamento automático local.
+Este pacote corrige os pontos de interação das portas e libera movimentação dentro dos interiores.
 
-PARA ATUALIZAR NO GITHUB:
-1. Descompacte este pacote.
-2. No repositório agatha-chableu, substitua index.html, manifest.json, icon.png e sw.js pelos arquivos desta versão.
-3. Faça Commit changes.
-4. Aguarde a publicação GitHub Pages.
-5. No Safari, recarregue o site. Se necessário, feche o app web e abra de novo.
+Reparos:
+- Movimento dentro dos edifícios (não mais bloqueado pelo estado 'inside').
+- Distâncias de interação ajustadas às portas desenhadas da Casa da Família, Casa Antiga, Biblioteca e Loja.
+- Mensagens visuais de proximidade para ação/entrada/saída/interação.
+- Controles com liberação de teclas/toques em eventos de interrupção.
+- Cache PWA renovado para evitar reutilização da versão anterior.
 
-O progresso fica salvo no armazenamento local do navegador/aparelho, não sincronizado entre aparelhos.
+Para atualizar GitHub Pages: substituir os arquivos do pacote no repositório pelos arquivos deste ZIP.
+No iPhone, se a versão antiga persistir, fechar a página/app e reabrir. Se estiver instalada como app, pode ser necessário remover e adicionar novamente à Tela de Início.
