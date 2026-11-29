@@ -119,6 +119,19 @@ function exit(){let from=inside;inside='';zone=from==='Cabana da colina'?'flores
 function dist(x,y,r=38){return Math.hypot(pos.x-x,pos.y-y)<r}
 function interact(){
 if(!hero)return;if(dialogOpen){closeTalk();return}
+// Sistema centralizado de portas: usa as coordenadas da porta desenhada (casa x+33, y+55).
+// Portas são avaliadas antes de NPCs e do companheiro.
+if(inside){if(pos.y>190){exit();return}}
+if(!inside && zone==='cidade'){
+ const cityDoors=[{x:137,y:159,name:'Casa da família'},{x:753,y:159,name:'Casa Antiga'},{x:145,y:647,name:'Biblioteca'},{x:793,y:647,name:'Loja'}];
+ const d=cityDoors.find(v=>Math.hypot(pos.x-v.x,pos.y-v.y)<=82);
+ if(d){enter(d.name);return}
+}
+if(!inside && zone==='floresta'){
+ const forestDoors=[{x:193,y:159,name:'Cabana da colina'},{x:865,y:655,name:'Cabana da colina'}];
+ const d=forestDoors.find(v=>Math.hypot(pos.x-v.x,pos.y-v.y)<=85);
+ if(d){if(chapter>=4){enter(d.name);if(chapter===4&&task===0)complete()}else say('Uma cabana escondida. Talvez seja preciso voltar mais tarde.');return}
+}
 // NPCs da cidade têm prioridade sobre o companheiro quando ambos estão próximos.
 if(!inside && zone==='cidade'){
  if(dist(530,365,52)){if(chapter===1&&task===1){flags.mayor=true;complete();say('Prefeito: Há uma cesta para Dona Lila e uma luz misteriosa na floresta. Poderiam ajudar?');}else if(!flags.mayor){flags.mayor=true;say('Prefeito: Há uma cesta para Dona Lila e uma luz misteriosa na floresta. Poderiam ajudar?');}else say('Prefeito: A cidade conta com vocês!');save();return}

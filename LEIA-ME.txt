@@ -1,3 +1,1 @@
-Ágatha & Chableu — V7 Correção de conversas
-Substitua index.html, sw.js, manifest.json e icon.png diretamente na raiz do repositório GitHub.
-Esta versão prioriza moradores da cidade sobre o companheiro nas interações.
+V9: doors evaluated before NPC and companion. ZIP files in root.
