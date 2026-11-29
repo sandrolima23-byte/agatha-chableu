@@ -103,31 +103,31 @@ if(inside==='Cabana da colina'){ctx.fillStyle='#815538';ctx.fillRect(155,140,48,
 if(inside==='Biblioteca'){ctx.fillStyle='#674b36';ctx.fillRect(90,80,220,20);ctx.fillRect(90,120,220,20);ctx.fillStyle='#c8a16b';for(let i=0;i<12;i++)ctx.fillRect(96+i*17,84,10,12)}
 if(inside==='Loja'){ctx.fillStyle='#8a5639';ctx.fillRect(90,100,220,60);ctx.fillStyle='#d7b277';ctx.fillRect(100,110,200,40);ctx.fillStyle='#48382a';ctx.fillText('Objetos e curiosidades',125,130)}}
 function worldSize(){return inside?{w:W,h:H}:zone==='cidade'?city:forest}
-function draw(){tick++;ctx.clearRect(0,0,W,H);if(inside){drawInterior();sprite(ctx,160,195,hero,'down',tick>>3,false,1)}else{let w=worldSize();if(inside){camera.x=0;camera.y=0;}else{camera.x=Math.max(0,Math.min(w.w-W,pos.x-W/2));camera.y=Math.max(0,Math.min(w.h-H,pos.y-H/2));}ctx.save();ctx.translate(-Math.round(camera.x),-Math.round(camera.y));if(!inside)zone==='cidade'?drawCity():drawForest();
+function draw(){tick++;ctx.clearRect(0,0,W,H);if(inside){drawInterior();sprite(ctx,compPos.x,compPos.y,comp,tick%18>9?'down':'left',tick>>3,true,1);sprite(ctx,pos.x,pos.y,hero,held.up?'up':held.down?'down':held.left?'left':'right',tick>>3,false,1)}else{let w=worldSize();camera.x=Math.max(0,Math.min(w.w-W,pos.x-W/2));camera.y=Math.max(0,Math.min(w.h-H,pos.y-H/2));ctx.save();ctx.translate(-Math.round(camera.x),-Math.round(camera.y));zone==='cidade'?drawCity():drawForest();
 if(zone==='cidade'){sprite(ctx,530,365,'Prefeito','down',0,false,1);sprite(ctx,460,360,'Cartógrafa','down',0,false,1);sprite(ctx,625,425,'Dona Lila','down',0,false,1)}else{sprite(ctx,550,380,'Guardião','down',0,false,1)}
 // companion then hero
-if(!inside){sprite(ctx,compPos.x,compPos.y,comp,tick%18>9?'down':'left',tick>>3,true,1);sprite(ctx,pos.x,pos.y,hero,held.up?'up':held.down?'down':held.left?'left':'right',tick>>3,false,1);}else sprite(ctx,pos.x,pos.y,hero,held.up?'up':held.down?'down':held.left?'left':'right',tick>>3,false,1);
+sprite(ctx,compPos.x,compPos.y,comp,tick%18>9?'down':'left',tick>>3,true,1);
+sprite(ctx,pos.x,pos.y,hero,held.up?'up':held.down?'down':held.left?'left':'right',tick>>3,false,1);
 ctx.restore();}if(dialogOpen){/* freeze player until tap */}}
-function canMoveTo(x,y){let z=inside?{w:W,h:H}:worldSize();return x>8&&y>8&&x<z.w-18&&y<z.h-28}
+function canMoveTo(x,y){let z=inside?{w:W,h:H}:worldSize();if(inside)return x>28&&y>28&&x<W-28&&y<H-18;return x>8&&y>8&&x<z.w-18&&y<z.h-28}
 function move(){if(!hero||dialogOpen||$('modal').style.display!=='none')return;let speed=2.05,dx=(held.right?1:0)-(held.left?1:0),dy=(held.down?1:0)-(held.up?1:0);if(dx&&dy){dx*=.707;dy*=.707}let nx=pos.x+dx*speed,ny=pos.y+dy*speed;if(canMoveTo(nx,ny)){pos.x=nx;pos.y=ny}let d=Math.hypot(pos.x-compPos.x,pos.y-compPos.y);if(d>24){compPos.x+=(pos.x-compPos.x)*.09;compPos.y+=(pos.y-compPos.y)*.09}compPos.x=Math.max(4,Math.min(worldSize().w-18,compPos.x));compPos.y=Math.max(4,Math.min(worldSize().h-28,compPos.y))}
-function enter(s){inside=s;pos={x:160,y:195};compPos={x:138,y:192};hud();say('Você entrou em '+s+'. Explore e use AÇÃO para investigar. A saída fica na parte inferior.')}
+function enter(s){inside=s;pos={x:160,y:195};compPos={x:138,y:192};held={};hud();say('Você entrou em '+s+'. Explore e use AÇÃO para investigar. A saída fica na parte inferior.')}
 function exit(){let from=inside;inside='';zone=from==='Cabana da colina'?'floresta':'cidade';pos=from==='Cabana da colina'?{x:850,y:610}:{x:300,y:470};compPos={x:pos.x-25,y:pos.y};hud();say('Vocês saíram para o caminho.');save()}
 function dist(x,y,r=38){return Math.hypot(pos.x-x,pos.y-y)<r}
 function interact(){
 if(!hero)return;if(dialogOpen){closeTalk();return}
 if(inside){if(pos.y>238){exit();return}
-if(inside==='Casa da família'&&dist(170,110,48)&&!flags.sibling){flags.sibling=true;say(comp+': Vamos sair? O Prefeito pediu ajuda, e tem algo estranho brilhando na praça.');if(chapter===1&&task===0)complete();return}
-if(inside==='Casa Antiga'&&dist(160,120,55)&&!flags.oldhouse){flags.oldhouse=true;inventory.push('Mapa antigo');say('Você encontra um mapa escondido! Ele marca uma trilha para a Floresta dos Ecos.');if(chapter===2&&task===1)complete();return}
-if(inside==='Cabana da colina'&&chapter===4&&task===2&&dist(210,110,45)){say(comp+': Acho que o medalhão é um símbolo de união. Vamos levar isso à praça!');if(!flags.companionEnding){flags.companionEnding=true;complete()}return}
-if(inside==='Cabana da colina'&&dist(180,155,45)&&!flags.chest){flags.chest=true;inventory.push('Medalhão misterioso');say('No baú: um medalhão e uma inscrição — “A luz cresce quando é compartilhada”.');if(chapter===4&&task===1)complete();return}
-if(inside==='Biblioteca'&&dist(180,100,100)){say('Bibliotecária: Vale Verde guarda muitas histórias. O medalhão pode ser muito antigo.');return}
-if(inside==='Loja'&&dist(180,120,100)){say('Lojista: Olá! Hoje só temos curiosidades, mas novas mercadorias virão.');return}
+if(inside==='Casa da família'&&!flags.sibling){flags.sibling=true;say(comp+': Vamos sair? O Prefeito pediu ajuda, e tem algo estranho brilhando na praça.');if(chapter===1&&task===0)complete();return}
+if(inside==='Casa Antiga'&&!flags.oldhouse){flags.oldhouse=true;inventory.push('Mapa antigo');say('Você encontra um mapa escondido! Ele marca uma trilha para a Floresta dos Ecos.');if(chapter===2&&task===1)complete();return}
+if(inside==='Cabana da colina'&&!flags.chest){flags.chest=true;inventory.push('Medalhão misterioso');say('No baú: um medalhão e uma inscrição — “A luz cresce quando é compartilhada”.');if(chapter===4&&task===1)complete();return}
+if(inside==='Biblioteca'){say('Bibliotecária: Vale Verde guarda muitas histórias. O medalhão pode ser muito antigo.');return}
+if(inside==='Loja'){say('Lojista: Olá! Hoje só temos curiosidades, mas novas mercadorias virão.');return}
 say('Você olha ao redor.');return}
 if(zone==='cidade'){
-if(dist(140,140,58)){enter('Casa da família');return}
-if(dist(530,365,42)){if(chapter===5&&task===0){say('Prefeito: O medalhão voltou a brilhar! Vale Verde agradece.');complete();return}if(!flags.mayor){flags.mayor=true;say('Prefeito: Há uma cesta para Dona Lila e uma luz misteriosa na floresta. Poderiam ajudar?');if(chapter===1&&task===1)complete()}else say('Prefeito: A cidade conta com vocês!');return}
+if(dist(288,208,42)){enter('Casa da família');return}
+if(dist(530,365,42)){if(!flags.mayor){flags.mayor=true;say('Prefeito: Há uma cesta para Dona Lila e uma luz misteriosa na floresta. Poderiam ajudar?');if(chapter===1&&task===1)complete()}else say('Prefeito: A cidade conta com vocês!');return}
 if(dist(460,360,40)){if(!flags.cartographer){flags.cartographer=true;say('Cartógrafa: Um mapa incompleto! A Casa Antiga guarda a outra metade.');if(chapter===2&&task===0)complete()}else say('Cartógrafa: Encontre o mapa na Casa Antiga.');return}
-if(dist(625,425,42)){if(chapter===5&&task===1){say('Dona Lila e os moradores: Viva Ágatha e Chableu!');complete();return}if(!flags.delivery){flags.delivery=true;say('Dona Lila: Muito obrigada pela cesta! Vocês são uma dupla e tanto.');if(chapter===1&&task===2)complete()}else say('Dona Lila: Que gentileza!');return}
+if(dist(625,425,42)){if(!flags.delivery){flags.delivery=true;say('Dona Lila: Muito obrigada pela cesta! Vocês são uma dupla e tanto.');if(chapter===1&&task===2)complete()}else say('Dona Lila: Que gentileza!');return}
 if(dist(740,120,55)){enter('Casa Antiga');return}
 if(dist(140,625,50)){enter('Biblioteca');return}
 if(dist(790,625,50)){enter('Loja');return}
