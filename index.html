@@ -147,21 +147,25 @@ if(!inside&&zone==='cidade'){
  if(dist(793,646,48)){enter('Loja');return}
 }
 if(!inside&&zone==='floresta'&&pos.y>555&&pos.x>790&&pos.x<900){enter('Cabana da colina');return}
-// Interação com o companheiro somente se nenhum morador/objeto de prioridade estiver ao alcance.
-if(Math.hypot(pos.x-compPos.x,pos.y-compPos.y)<58){
- if(chapter===4&&task===2){
-   say(comp+': Estamos juntos nessa aventura! Acho que a cabana e o medalhão têm uma ligação. Vamos continuar explorando!');
-   complete();save();return;
+// Dentro dos edifícios, trate a interação com o personagem/objeto do interior
+// ANTES da interação genérica com o companheiro no mapa exterior.
+if(inside){
+ if(pos.y>205){exit();return}
+ if(inside==='Casa da família' && Math.hypot(pos.x-compPos.x,pos.y-compPos.y)<90){
+   if(!flags.sibling){flags.sibling=true;say(comp+': Vamos sair? O Prefeito pediu ajuda, e tem algo estranho brilhando na praça.');if(chapter===1&&task===0)complete();save();return}
+   say(comp+': Vamos explorar Vale Verde juntos!');return;
  }
+ if(inside==='Casa Antiga'&&!flags.oldhouse){flags.oldhouse=true;inventory.push('Mapa antigo');say('Você encontra um mapa escondido! Ele marca uma trilha para a Floresta dos Ecos.');if(chapter===2&&task===1)complete();save();return}
+ if(inside==='Cabana da colina'&&!flags.chest){flags.chest=true;inventory.push('Medalhão misterioso');say('No baú: um medalhão e uma inscrição — “A luz cresce quando é compartilhada”.');if(chapter===4&&task===1)complete();save();return}
+ if(inside==='Biblioteca'){say('Bibliotecária: Vale Verde guarda muitas histórias. O medalhão pode ser muito antigo.');return}
+ if(inside==='Loja'){say('Lojista: Olá! Hoje só temos curiosidades, mas novas mercadorias virão.');return}
+ say('Você olha ao redor.');return;
+}
+// Interação genérica com companheiro no exterior, somente depois das prioridades.
+if(Math.hypot(pos.x-compPos.x,pos.y-compPos.y)<58){
+ if(chapter===4&&task===2){say(comp+': Estamos juntos nessa aventura! Acho que a cabana e o medalhão têm uma ligação. Vamos continuar explorando!');complete();save();return}
  say(comp+': Estou aqui com você! Vamos continuar nossa aventura.');return;
 }
-if(inside){if(pos.y>205){exit();return}
-if(inside==='Casa da família'&&!flags.sibling){flags.sibling=true;say(comp+': Vamos sair? O Prefeito pediu ajuda, e tem algo estranho brilhando na praça.');if(chapter===1&&task===0)complete();return}
-if(inside==='Casa Antiga'&&!flags.oldhouse){flags.oldhouse=true;inventory.push('Mapa antigo');say('Você encontra um mapa escondido! Ele marca uma trilha para a Floresta dos Ecos.');if(chapter===2&&task===1)complete();return}
-if(inside==='Cabana da colina'&&!flags.chest){flags.chest=true;inventory.push('Medalhão misterioso');say('No baú: um medalhão e uma inscrição — “A luz cresce quando é compartilhada”.');if(chapter===4&&task===1)complete();return}
-if(inside==='Biblioteca'){say('Bibliotecária: Vale Verde guarda muitas histórias. O medalhão pode ser muito antigo.');return}
-if(inside==='Loja'){say('Lojista: Olá! Hoje só temos curiosidades, mas novas mercadorias virão.');return}
-say('Você olha ao redor.');return}
 if(zone==='cidade'){
 if(dist(137,158,48)){enter('Casa da família');return}
 if(dist(530,365,42)){
