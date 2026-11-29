@@ -109,8 +109,8 @@ if(zone==='cidade'){sprite(ctx,530,365,'Prefeito','down',0,false,1);sprite(ctx,4
 sprite(ctx,compPos.x,compPos.y,comp,tick%18>9?'down':'left',tick>>3,true,1);
 sprite(ctx,pos.x,pos.y,hero,held.up?'up':held.down?'down':held.left?'left':'right',tick>>3,false,1);
 ctx.restore();}if(dialogOpen){/* freeze player until tap */}}
-function canMoveTo(x,y){let z=inside?{w:W,h:H}:worldSize();if(inside)return x>28&&y>28&&x<W-28&&y<H-18;return x>8&&y>8&&x<z.w-18&&y<z.h-28}
-function move(){if(!hero||dialogOpen||$('modal').style.display!=='none')return;let speed=2.05,dx=(held.right?1:0)-(held.left?1:0),dy=(held.down?1:0)-(held.up?1:0);if(dx&&dy){dx*=.707;dy*=.707}let nx=pos.x+dx*speed,ny=pos.y+dy*speed;if(canMoveTo(nx,ny)){pos.x=nx;pos.y=ny}let d=Math.hypot(pos.x-compPos.x,pos.y-compPos.y);if(d>24){compPos.x+=(pos.x-compPos.x)*.09;compPos.y+=(pos.y-compPos.y)*.09}compPos.x=Math.max(4,Math.min(worldSize().w-18,compPos.x));compPos.y=Math.max(4,Math.min(worldSize().h-28,compPos.y))}
+function canMoveTo(x,y){let z=inside?{w:W,h:H}:worldSize();if(inside)return x>12&&y>12&&x<W-12&&y<H-8;return x>8&&y>8&&x<z.w-18&&y<z.h-28}
+function move(){if(!hero||dialogOpen||$('modal').style.display!=='none'){return}let speed=inside?2.5:2.15,dx=(held.right?1:0)-(held.left?1:0),dy=(held.down?1:0)-(held.up?1:0);if(dx&&dy){dx*=.707;dy*=.707}let nx=pos.x+dx*speed,ny=pos.y+dy*speed;if(canMoveTo(nx,ny)){pos.x=nx;pos.y=ny}let d=Math.hypot(pos.x-compPos.x,pos.y-compPos.y);if(d>24){compPos.x+=(pos.x-compPos.x)*.09;compPos.y+=(pos.y-compPos.y)*.09}let bounds=worldSize();compPos.x=Math.max(4,Math.min(bounds.w-18,compPos.x));compPos.y=Math.max(4,Math.min(bounds.h-28,compPos.y))}
 function enter(s){inside=s;pos={x:160,y:195};compPos={x:138,y:192};held={};hud();say('Você entrou em '+s+'. Explore e use AÇÃO para investigar. A saída fica na parte inferior.')}
 function exit(){let from=inside;inside='';zone=from==='Cabana da colina'?'floresta':'cidade';pos=from==='Cabana da colina'?{x:850,y:610}:{x:300,y:470};compPos={x:pos.x-25,y:pos.y};hud();say('Vocês saíram para o caminho.');save()}
 function dist(x,y,r=38){return Math.hypot(pos.x-x,pos.y-y)<r}
@@ -142,7 +142,17 @@ let crystals=[{x:300,y:240},{x:590,y:600},{x:920,y:180}];for(let i=0;i<3;i++){if
 say('A floresta sussurra. Explore os caminhos e procure os cristais.');return}}
 function missionMenu(){let list=chapters.map((ch,i)=>`<h3>${i+1}. ${ch.title}${i+1>chapter?' 🔒':''}</h3>${i+1<=chapter?'<ol>'+ch.tasks.map((t,j)=>`<li>${i+1<chapter||j<task?'✅ ':j===task&&i+1===chapter?'▶ ':'▫️'} ${t}</li>`).join('')+'</ol>':''}`).join('');showModal(`<h2>📜 Diário de aventura</h2><p>Capítulo ${chapter} · ${chapters[chapter-1].title}</p>${list}<p>🎒 Inventário: ${inventory.length?inventory.join(', '):'vazio'}</p><div class="dialogBtns"><button class="secondary" id="save">SALVAR</button><button class="secondary" id="close">VOLTAR</button></div>`);$('save').onclick=()=>{save();hideModal()};$('close').onclick=hideModal}
 $('menu').onclick=missionMenu;$('act').addEventListener('pointerdown',e=>{e.preventDefault();interact()});
-document.querySelectorAll('[data-dir]').forEach(b=>{let d=b.dataset.dir;b.addEventListener('pointerdown',e=>{e.preventDefault();if(dialogOpen)closeTalk();held[d]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>held[d]=false))});
+// Controle móvel robusto: o estado do botão é mantido até o dedo ser solto,
+// mesmo quando o Safari perde pointer capture durante um toque.
+const releaseAll=()=>{for(const d of ['up','down','left','right'])held[d]=false};
+document.querySelectorAll('[data-dir]').forEach(b=>{const d=b.dataset.dir;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(dialogOpen)closeTalk();held[d]=true;try{b.setPointerCapture(e.pointerId)}catch(_){} });
+ ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(ev=>b.addEventListener(ev,e=>{held[d]=false}));
+ b.addEventListener('touchstart',e=>{e.preventDefault();if(dialogOpen)closeTalk();held[d]=true},{passive:false});
+ b.addEventListener('touchend',e=>{e.preventDefault();held[d]=false},{passive:false});
+ b.addEventListener('touchcancel',()=>held[d]=false);
+});
+window.addEventListener('pointerup',releaseAll);window.addEventListener('pointercancel',releaseAll);window.addEventListener('blur',releaseAll);
 window.addEventListener('keydown',e=>{let m={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(m[e.key])held[m[e.key]]=true;if(e.key===' '||e.key==='Enter')interact()});window.addEventListener('keyup',e=>{let m={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(m[e.key])held[m[e.key]]=false});
 function loop(){move();draw();if(hero&&tick-lastSave>800){saveSilent();lastSave=tick}hud();requestAnimationFrame(loop)}
 function saveSilent(){if(!hero)return;try{localStorage.setItem('agathaChableuSaveV3',JSON.stringify({hero,comp,zone,inside,pos,compPos,chapter,task,coins,fragmentIds,flags,inventory,npcTalk,houseVisits}))}catch(e){}}
