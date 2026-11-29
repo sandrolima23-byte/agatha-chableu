@@ -119,8 +119,13 @@ function exit(){let from=inside;inside='';zone=from==='Cabana da colina'?'flores
 function dist(x,y,r=38){return Math.hypot(pos.x-x,pos.y-y)<r}
 function interact(){
 if(!hero)return;if(dialogOpen){closeTalk();return}
-// Interação com o companheiro: proximidade calculada pela posição real dele,
-// tanto na cidade/floresta quanto nos interiores.
+// NPCs da cidade têm prioridade sobre o companheiro quando ambos estão próximos.
+if(!inside && zone==='cidade'){
+ if(dist(530,365,52)){if(chapter===1&&task===1){flags.mayor=true;complete();say('Prefeito: Há uma cesta para Dona Lila e uma luz misteriosa na floresta. Poderiam ajudar?');}else if(!flags.mayor){flags.mayor=true;say('Prefeito: Há uma cesta para Dona Lila e uma luz misteriosa na floresta. Poderiam ajudar?');}else say('Prefeito: A cidade conta com vocês!');save();return}
+ if(dist(460,360,48)){if(!flags.cartographer){flags.cartographer=true;say('Cartógrafa: Um mapa incompleto! A Casa Antiga guarda a outra metade.');if(chapter===2&&task===0)complete()}else say('Cartógrafa: Encontre o mapa na Casa Antiga.');save();return}
+ if(dist(625,425,48)){if(!flags.delivery){flags.delivery=true;say('Dona Lila: Muito obrigada pela cesta! Vocês são uma dupla e tanto.');if(chapter===1&&task===2)complete()}else say('Dona Lila: Que gentileza!');save();return}
+}
+// Interação com o companheiro somente se nenhum morador/objeto de prioridade estiver ao alcance.
 if(Math.hypot(pos.x-compPos.x,pos.y-compPos.y)<58){
  if(chapter===4&&task===2){
    say(comp+': Estamos juntos nessa aventura! Acho que a cabana e o medalhão têm uma ligação. Vamos continuar explorando!');
