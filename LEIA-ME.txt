@@ -1,1 +1,3 @@
-Ágatha & Chableu V6 — Correção de interação com companheiro. Substitua os arquivos no GitHub Pages e commit. Não testado em navegador real.
+Ágatha & Chableu — V7 Correção de conversas
+Substitua index.html, sw.js, manifest.json e icon.png diretamente na raiz do repositório GitHub.
+Esta versão prioriza moradores da cidade sobre o companheiro nas interações.
