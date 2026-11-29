@@ -1,18 +1,12 @@
-# Ágatha & Chableu — Aventura (iPhone/Web)
+ÁGATHA & CHABLEU — AVENTURA V3
 
-## Publicar gratuitamente no GitHub Pages
-1. Crie/entre em uma conta GitHub.
-2. Crie um repositório novo, por exemplo `agatha-chableu`.
-3. Envie TODOS os arquivos desta pasta para o repositório (index.html, agatha.jpg, chableu.jpg, manifest.json, sw.js, icon.png).
-4. No repositório, abra **Settings → Pages**.
-5. Em **Build and deployment**, selecione **Deploy from a branch**.
-6. Selecione branch `main` e pasta `/root`, e salve.
-7. Aguarde a publicação; o GitHub fornecerá um endereço HTTPS para o site.
+Esta é uma versão RPG web para iPhone com pixel art desenhada no canvas, sprites animados (movimento alternando quadros), mapas maiores, cidade e floresta, casas/interiores, companheiro que segue o jogador, capítulos e missões, inventário e salvamento automático local.
 
-## Adicionar à tela inicial do iPhone
-1. Abra o endereço publicado no Safari.
-2. Toque em Compartilhar.
-3. Escolha **Adicionar à Tela de Início**.
-4. Se aparecer, ative **Abrir como App da Web** e toque em Adicionar.
+PARA ATUALIZAR NO GITHUB:
+1. Descompacte este pacote.
+2. No repositório agatha-chableu, substitua index.html, manifest.json, icon.png e sw.js pelos arquivos desta versão.
+3. Faça Commit changes.
+4. Aguarde a publicação GitHub Pages.
+5. No Safari, recarregue o site. Se necessário, feche o app web e abra de novo.
 
-O jogo é um protótipo simples; o link público só é criado após você publicar o projeto no GitHub Pages ou outro serviço de hospedagem.
+O progresso fica salvo no armazenamento local do navegador/aparelho, não sincronizado entre aparelhos.

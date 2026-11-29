@@ -1,9 +1,1 @@
-{
-  "name":"Ágatha & Chableu — Aventura",
-  "short_name":"Aventura",
-  "start_url":"./",
-  "display":"standalone",
-  "background_color":"#172b24",
-  "theme_color":"#172b24",
-  "icons":[{"src":"icon.png","sizes":"180x180","type":"image/png"}]
-}
+{"name":"Ágatha & Chableu — Aventura","short_name":"Aventura","start_url":"./","display":"standalone","background_color":"#172720","theme_color":"#172720","icons":[{"src":"icon.png","sizes":"180x180","type":"image/png"}]}
