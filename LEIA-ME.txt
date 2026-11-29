@@ -1,13 +1,1 @@
-AGATHA & CHABLEU — AVENTURA (REPARO V4)
-
-Este pacote corrige os pontos de interação das portas e libera movimentação dentro dos interiores.
-
-Reparos:
-- Movimento dentro dos edifícios (não mais bloqueado pelo estado 'inside').
-- Distâncias de interação ajustadas às portas desenhadas da Casa da Família, Casa Antiga, Biblioteca e Loja.
-- Mensagens visuais de proximidade para ação/entrada/saída/interação.
-- Controles com liberação de teclas/toques em eventos de interrupção.
-- Cache PWA renovado para evitar reutilização da versão anterior.
-
-Para atualizar GitHub Pages: substituir os arquivos do pacote no repositório pelos arquivos deste ZIP.
-No iPhone, se a versão antiga persistir, fechar a página/app e reabrir. Se estiver instalada como app, pode ser necessário remover e adicionar novamente à Tela de Início.
+Ágatha & Chableu V6 — Correção de interação com companheiro. Substitua os arquivos no GitHub Pages e commit. Não testado em navegador real.
