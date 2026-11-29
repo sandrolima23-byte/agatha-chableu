@@ -1,0 +1,18 @@
+# Ágatha & Chableu — Aventura (iPhone/Web)
+
+## Publicar gratuitamente no GitHub Pages
+1. Crie/entre em uma conta GitHub.
+2. Crie um repositório novo, por exemplo `agatha-chableu`.
+3. Envie TODOS os arquivos desta pasta para o repositório (index.html, agatha.jpg, chableu.jpg, manifest.json, sw.js, icon.png).
+4. No repositório, abra **Settings → Pages**.
+5. Em **Build and deployment**, selecione **Deploy from a branch**.
+6. Selecione branch `main` e pasta `/root`, e salve.
+7. Aguarde a publicação; o GitHub fornecerá um endereço HTTPS para o site.
+
+## Adicionar à tela inicial do iPhone
+1. Abra o endereço publicado no Safari.
+2. Toque em Compartilhar.
+3. Escolha **Adicionar à Tela de Início**.
+4. Se aparecer, ative **Abrir como App da Web** e toque em Adicionar.
+
+O jogo é um protótipo simples; o link público só é criado após você publicar o projeto no GitHub Pages ou outro serviço de hospedagem.
