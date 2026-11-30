@@ -174,6 +174,19 @@ if(inside){
  if(inside==='Loja'){say('Lojista: Olá! Hoje só temos curiosidades, mas novas mercadorias virão.');return}
  say('Você olha ao redor.');return;
 }
+// Guardião da floresta: prioridade sobre a conversa genérica com o companheiro.
+if(!inside && zone==='floresta' && dist(550,380,65)){
+ if(!flags.guardian){
+   flags.guardian=true;
+   if(chapter===3&&task===0){fragmentIds=[];inventory=inventory.filter(item=>item!=='Cristal luminoso');complete();}
+   say('Guardião: Três cristais estão espalhados por esta floresta. Reúna-os e a luz retornará.');
+ }else if(chapter===3&&task===0){
+   say('Guardião: Reúna os três cristais luminosos espalhados pela floresta.');
+ }else{
+   say('Guardião: Os cristais brilham quando você se aproxima.');
+ }
+ save();return;
+}
 // Interação genérica com companheiro no exterior, somente depois das prioridades.
 if(Math.hypot(pos.x-compPos.x,pos.y-compPos.y)<58){
  if(chapter===4&&task===2){say(comp+': Estamos juntos nessa aventura! Acho que a cabana e o medalhão têm uma ligação. Vamos continuar explorando!');complete();save();return}
@@ -201,7 +214,7 @@ if(dist(793,646,48)){enter('Loja');return}
 say('Vale Verde é tranquila hoje. Talvez alguém na praça precise de ajuda.');return}
 if(zone==='floresta'){
 if(pos.x<55&&pos.y>350&&pos.y<500){zone='cidade';pos={x:1060,y:430};compPos={x:1035,y:425};hud();say('Você retornou a Vale Verde.');if(chapter===3&&task===2)complete();return}
-if(dist(550,380,45)){if(!flags.guardian){flags.guardian=true;if(chapter===3&&task===0){fragmentIds=[];inventory=inventory.filter(item=>item!=='Cristal luminoso');complete()}say('Guardião: Três cristais estão espalhados por esta floresta. Reúna-os e a luz retornará.');}else say('Guardião: Os cristais brilham quando você se aproxima.');return}
+
 if(dist(180,120,55)){if(chapter>=4){enter('Cabana da colina');if(chapter===4&&task===0)complete()}else say('Uma cabana escondida. Talvez seja preciso voltar mais tarde.');return}
 if(dist(850,610,55)){enter('Cabana da colina');if(chapter===4&&task===0)complete();return}
 let crystals=[{x:300,y:240},{x:590,y:600},{x:920,y:180}];if(chapter===3&&task===1){for(let i=0;i<3;i++){if(!fragmentIds.includes(i)&&dist(crystals[i].x,crystals[i].y,32)){fragmentIds.push(i);inventory.push('Cristal luminoso');say('Cristal luminoso recolhido! ('+fragmentIds.length+'/3)');if(fragmentIds.length===3&&chapter===3&&task===1)complete();save();return}}}
