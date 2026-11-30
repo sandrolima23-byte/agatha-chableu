@@ -152,7 +152,13 @@ if(!inside&&zone==='floresta'&&pos.y>555&&pos.x>790&&pos.x<900){enter('Cabana da
 if(inside){
  if(pos.y>205){exit();return}
  if(inside==='Casa da família' && Math.hypot(pos.x-compPos.x,pos.y-compPos.y)<90){
-   if(!flags.sibling){flags.sibling=true;say(comp+': Vamos sair? O Prefeito pediu ajuda, e tem algo estranho brilhando na praça.');if(chapter===1&&task===0)complete();save();return}
+   // Recupera saves antigos: a flag pode ter sido gravada sem a missão avançar.
+   if(chapter===1 && task===0){
+     flags.sibling=true;
+     say(comp+': Vamos sair? O Prefeito pediu ajuda, e tem algo estranho brilhando na praça.');
+     complete();save();return;
+   }
+   if(!flags.sibling){flags.sibling=true;say(comp+': Vamos sair? O Prefeito pediu ajuda, e tem algo estranho brilhando na praça.');save();return}
    say(comp+': Vamos explorar Vale Verde juntos!');return;
  }
  if(inside==='Casa Antiga'&&!flags.oldhouse){flags.oldhouse=true;inventory.push('Mapa antigo');say('Você encontra um mapa escondido! Ele marca uma trilha para a Floresta dos Ecos.');if(chapter===2&&task===1)complete();save();return}
