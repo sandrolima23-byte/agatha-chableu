@@ -1,1 +1,1 @@
-V9: doors evaluated before NPC and companion. ZIP files in root.
+V15 — prioridade reforçada para conversa com o Guardião. Arquivos na raiz do pacote. Atualize o GitHub e recarregue o Safari.
