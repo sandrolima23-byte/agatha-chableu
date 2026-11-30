@@ -110,7 +110,7 @@ sprite(ctx,compPos.x,compPos.y,comp,tick%18>9?'down':'left',tick>>3,true,1);
 sprite(ctx,pos.x,pos.y,hero,held.up?'up':held.down?'down':held.left?'left':'right',tick>>3,false,1);
 ctx.restore();}if(dialogOpen){/* freeze player until tap */}drawPrompt();}
 
-function drawPrompt(){if(!hero||dialogOpen||$('modal').style.display!=='none')return;let msg='';if(inside){if(pos.y>205)msg='AÇÃO: SAIR';else if(inside==='Casa da família'&&!flags.sibling)msg='AÇÃO: CONVERSAR';else if(inside==='Casa Antiga'&&!flags.oldhouse)msg='AÇÃO: INVESTIGAR';else if(inside==='Cabana da colina'&&!flags.chest)msg='AÇÃO: ABRIR BAÚ';else msg='AÇÃO: INTERAGIR';}else if(zone==='cidade'){if(Math.hypot(pos.x-137,pos.y-158)<65)msg='AÇÃO: ENTRAR CASA';else if(Math.hypot(pos.x-747,pos.y-158)<65)msg='AÇÃO: CASA ANTIGA';else if(Math.hypot(pos.x-145,pos.y-646)<65)msg='AÇÃO: BIBLIOTECA';else if(Math.hypot(pos.x-793,pos.y-646)<65)msg='AÇÃO: LOJA';else if(Math.hypot(pos.x-530,pos.y-365)<65)msg='AÇÃO: PREFEITO';else if(Math.hypot(pos.x-460,pos.y-360)<65)msg='AÇÃO: CARTÓGRAFA';else if(Math.hypot(pos.x-625,pos.y-425)<65)msg='AÇÃO: DONA LILA';}else if(zone==='floresta'){if(pos.y>555&&pos.x>790&&pos.x<900)msg='AÇÃO: ENTRAR CABANA';else if(Math.hypot(pos.x-550,pos.y-380)<65)msg='AÇÃO: GUARDIÃO';else msg='AÇÃO: INVESTIGAR';}if(msg){ctx.fillStyle='#172b24';ctx.fillRect(92,8,200,18);ctx.strokeStyle='#e0c994';ctx.strokeRect(92,8,200,18);ctx.fillStyle='#fff3d4';ctx.font='10px monospace';ctx.textAlign='center';ctx.fillText(msg,192,21);ctx.textAlign='left';}}
+function drawPrompt(){if(!hero||dialogOpen||$('modal').style.display!=='none')return;let msg='';if(inside){if(pos.y>205)msg='AÇÃO: SAIR';else if(inside==='Casa da família'&&!flags.sibling)msg='AÇÃO: CONVERSAR';else if(inside==='Casa Antiga'&&!flags.oldhouse)msg='AÇÃO: INVESTIGAR';else if(inside==='Cabana da colina'&&!flags.chest)msg='AÇÃO: ABRIR BAÚ';else msg='AÇÃO: INTERAGIR';}else if(zone==='cidade'){if(Math.hypot(pos.x-137,pos.y-158)<65)msg='AÇÃO: ENTRAR CASA';else if(Math.hypot(pos.x-747,pos.y-158)<65)msg='AÇÃO: CASA ANTIGA';else if(Math.hypot(pos.x-145,pos.y-646)<65)msg='AÇÃO: BIBLIOTECA';else if(Math.hypot(pos.x-793,pos.y-646)<65)msg='AÇÃO: LOJA';else if(Math.hypot(pos.x-530,pos.y-365)<65)msg='AÇÃO: PREFEITO';else if(Math.hypot(pos.x-460,pos.y-360)<65)msg='AÇÃO: CARTÓGRAFA';else if(pos.x>=1060&&pos.y>=350&&pos.y<=500)msg='AÇÃO: ENTRAR FLORESTA';else if(Math.hypot(pos.x-625,pos.y-425)<65)msg='AÇÃO: DONA LILA';}else if(zone==='floresta'){if(pos.y>555&&pos.x>790&&pos.x<900)msg='AÇÃO: ENTRAR CABANA';else if(Math.hypot(pos.x-550,pos.y-380)<65)msg='AÇÃO: GUARDIÃO';else msg='AÇÃO: INVESTIGAR';}if(msg){ctx.fillStyle='#172b24';ctx.fillRect(92,8,200,18);ctx.strokeStyle='#e0c994';ctx.strokeRect(92,8,200,18);ctx.fillStyle='#fff3d4';ctx.font='10px monospace';ctx.textAlign='center';ctx.fillText(msg,192,21);ctx.textAlign='left';}}
 
 function canMoveTo(x,y){let z=inside?{w:W,h:H}:worldSize();if(inside)return x>20&&y>20&&x<W-20&&y<H-20;return x>8&&y>8&&x<z.w-18&&y<z.h-28}
 function move(){if(!hero||dialogOpen||$('modal').style.display!=='none'){return}let speed=inside?2.5:2.15,dx=(held.right?1:0)-(held.left?1:0),dy=(held.down?1:0)-(held.up?1:0);if(dx&&dy){dx*=.707;dy*=.707}let nx=pos.x+dx*speed,ny=pos.y+dy*speed;if(canMoveTo(nx,ny)){pos.x=nx;pos.y=ny}let d=Math.hypot(pos.x-compPos.x,pos.y-compPos.y);if(d>24){compPos.x+=(pos.x-compPos.x)*.09;compPos.y+=(pos.y-compPos.y)*.09}let bounds=worldSize();compPos.x=Math.max(4,Math.min(bounds.w-18,compPos.x));compPos.y=Math.max(4,Math.min(bounds.h-28,compPos.y))}
@@ -131,6 +131,13 @@ if(!inside && zone==='floresta'){
  const forestDoors=[{x:193,y:159,name:'Cabana da colina'},{x:865,y:655,name:'Cabana da colina'}];
  const d=forestDoors.find(v=>Math.hypot(pos.x-v.x,pos.y-v.y)<=85);
  if(d){if(chapter>=4){enter(d.name);if(chapter===4&&task===0)complete()}else say('Uma cabana escondida. Talvez seja preciso voltar mais tarde.');return}
+}
+// PORTAL DA FLORESTA: verificado antes de NPCs/companheiro para evitar que
+// a conversa com o companheiro bloqueie a transição na borda direita da cidade.
+if(!inside && zone==='cidade' && pos.x>=1060 && pos.y>=350 && pos.y<=500){
+ zone='floresta';pos={x:70,y:430};compPos={x:45,y:425};hud();
+ say('Vocês cruzam o arco de árvores e entram na Floresta dos Ecos.');
+ if(chapter===2&&task===2)complete();save();return;
 }
 // NPCs da cidade têm prioridade sobre o companheiro quando ambos estão próximos.
 if(!inside && zone==='cidade'){
@@ -191,7 +198,6 @@ if(dist(625,425,42)){if(!flags.delivery){flags.delivery=true;say('Dona Lila: Mui
 if(dist(747,158,48)){enter('Casa Antiga');return}
 if(dist(145,646,48)){enter('Biblioteca');return}
 if(dist(793,646,48)){enter('Loja');return}
-if(pos.x>1080&&pos.y>350&&pos.y<500){zone='floresta';pos={x:70,y:430};compPos={x:45,y:425};hud();say('Vocês cruzam o arco de árvores e entram na Floresta dos Ecos.');if(chapter===2&&task===2)complete();return}
 say('Vale Verde é tranquila hoje. Talvez alguém na praça precise de ajuda.');return}
 if(zone==='floresta'){
 if(pos.x<55&&pos.y>350&&pos.y<500){zone='cidade';pos={x:1060,y:430};compPos={x:1035,y:425};hud();say('Você retornou a Vale Verde.');if(chapter===3&&task===2)complete();return}
